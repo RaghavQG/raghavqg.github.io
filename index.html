@@ -1,736 +1,189 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Raghvendra Singh studies quantum matter in curved spacetime, the thermodynamics of horizons, and geometric models of the early universe.">
+  <meta name="theme-color" content="#142c37">
   <title>Raghvendra Singh | Theoretical Physics</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <style>
-    :root{
-      --bg0:#02050b;
-      --bg1:#06101d;
-      --bg2:#0a1324;
-      --text:#e7eefc;
-      --muted:#9cafc8;
-      --line:rgba(148,163,184,.14);
-      --panel:rgba(8,15,28,.58);
-      --panel-border:rgba(148,163,184,.13);
-      --accent:#7dd3fc;
-      --accent2:#a78bfa;
-      --accent3:#60a5fa;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: "Inter", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 18% 12%, rgba(96,165,250,.10), transparent 26%),
-        radial-gradient(circle at 82% 18%, rgba(167,139,250,.10), transparent 24%),
-        radial-gradient(circle at 50% 120%, rgba(14,165,233,.08), transparent 35%),
-        linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 45%, var(--bg0) 100%);
-      overflow-x: hidden;
-    }
-
-    #gridCanvas,
-    #particleCanvas,
-    #lensCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    #gridCanvas { z-index: -4; opacity: .95; }
-    #particleCanvas { z-index: -3; }
-    #lensCanvas { z-index: -2; }
-
-    .glass {
-      background: var(--panel);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--panel-border);
-      box-shadow:
-        0 10px 35px rgba(0,0,0,.24),
-        inset 0 1px 0 rgba(255,255,255,.02);
-    }
-
-    .card {
-      background: rgba(8, 15, 30, 0.58);
-      border: 1px solid rgba(148,163,184,.12);
-      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(125,211,252,.26);
-      box-shadow: 0 14px 34px rgba(0,0,0,.22);
-      background: rgba(10,18,34,.68);
-    }
-
-    .nav-pill {
-      border: 1px solid rgba(148,163,184,.18);
-      background: rgba(15,23,42,.36);
-      transition: all .24s ease;
-    }
-
-    .nav-pill:hover {
-      border-color: rgba(125,211,252,.48);
-      background: rgba(15,23,42,.68);
-      transform: translateY(-1px);
-      box-shadow: 0 0 18px rgba(125,211,252,.10);
-    }
-
-    .link {
-      color: #d6e7ff;
-      text-underline-offset: 4px;
-      transition: color .2s ease;
-    }
-
-    .link:hover { color: white; }
-
-    .top-border { border-color: rgba(148,163,184,.11); }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      right: -140px;
-      top: -90px;
-      width: 380px;
-      height: 380px;
-      border-radius: 9999px;
-      background:
-        radial-gradient(circle at 45% 45%,
-          rgba(255,255,255,.22) 0 2%,
-          rgba(125,211,252,.20) 6%,
-          rgba(96,165,250,.12) 14%,
-          rgba(167,139,250,.08) 24%,
-          rgba(0,0,0,0) 55%);
-      filter: blur(24px);
-      pointer-events: none;
-      opacity: .9;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: 8px;
-      top: 36px;
-      width: 180px;
-      height: 180px;
-      border-radius: 9999px;
-      border: 1px solid rgba(125,211,252,.14);
-      box-shadow:
-        0 0 45px rgba(125,211,252,.06),
-        inset 0 0 30px rgba(167,139,250,.05);
-      pointer-events: none;
-    }
-
-    .profile-pic {
-      box-shadow:
-        0 0 0 1px rgba(255,255,255,.05),
-        0 14px 30px rgba(0,0,0,.28);
-    }
-
-    .section-title {
-      letter-spacing: -.03em;
-    }
-
-    .muted { color: var(--muted); }
-
-    .hero-badge {
-      background: rgba(125,211,252,.08);
-      color: #dff5ff;
-      border: 1px solid rgba(125,211,252,.16);
-    }
-
-    @media (max-width: 640px) {
-      .hero::before {
-        width: 260px;
-        height: 260px;
-        right: -90px;
-        top: -30px;
-      }
-      .hero::after {
-        width: 120px;
-        height: 120px;
-        right: 10px;
-        top: 62px;
-      }
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css?v=research-schematics">
 </head>
-
-<body class="antialiased">
-  <canvas id="gridCanvas"></canvas>
-  <canvas id="particleCanvas"></canvas>
-  <canvas id="lensCanvas"></canvas>
-
-  <header class="hero border-b top-border">
-    <div class="max-w-5xl mx-auto px-5 py-10 relative">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-        <div class="flex items-center gap-5">
-          <img
-            src="IMG20191026014115.jpg"
-            alt="Raghvendra Singh"
-            class="profile-pic w-24 h-24 rounded-full object-cover border border-white/10"
-          />
-          <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs mb-3 hero-badge">
-              Quantum Gravity • Gravitation • Cosmology
-            </div>
-            <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-white">Raghvendra Singh</h1>
-            <p class="mt-1 text-slate-200">
-              Postdoctoral Fellow, <span class="font-semibold text-sky-300">Ariel University</span> (Israel)
-            </p>
-            <p class="muted text-sm mt-1">
-              Theoretical Physics • Euclidean Quantum Gravity • Quantum Gravity Phenomenology • Cosmology
-            </p>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap gap-2 sm:justify-end">
-          <a href="#research" class="nav-pill px-3 py-1.5 text-sm rounded-md">Research</a>
-          <a href="#papers" class="nav-pill px-3 py-1.5 text-sm rounded-md">Selected papers</a>
-          <a href="#talks" class="nav-pill px-3 py-1.5 text-sm rounded-md">Talks</a>
-          <a href="#contact" class="nav-pill px-3 py-1.5 text-sm rounded-md">Contact</a>
-        </div>
-      </div>
-
-      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
-        <a class="link underline" href="https://scholar.google.com/citations?user=PI9CDmoAAAAJ&hl=en" target="_blank" rel="noreferrer">
-          Google Scholar
-        </a>
-        <a class="link underline" href="https://inspirehep.net/literature?size=25&page=1&q=raghvendra%20singh&sort=mostrecent" target="_blank" rel="noreferrer">
-          Inspire HEP
-        </a>
-        <a class="link underline" href="CV.pdf" target="_blank" rel="noreferrer">
-          CV (PDF)
-        </a>
-        <a class="link underline" href="#contact">
-          Email
-        </a>
-      </div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="wrap topbar">
+      <a class="identity" href="#top" aria-label="Raghvendra Singh, home">R. Singh</a>
+      <nav aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="#papers">Papers</a>
+        <a href="#talks">Talks</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
   </header>
-
-  <main class="max-w-5xl mx-auto px-5 relative z-10">
-    <section id="about" class="py-12">
-      <div class="glass rounded-2xl p-6 md:p-8">
-        <h2 class="section-title text-xl font-semibold tracking-tight text-white">About</h2>
-        <div class="mt-4 space-y-4 leading-relaxed text-slate-200">
-          <p>
-            I am a postdoctoral fellow at Ariel University, working with Prof. Sergey Bondarenko.
-            My work focuses on semiclassical and Euclidean approaches to gravity, with the goal of making
-            Euclidean continuation, boundary terms, and observer-dependent constructions precise and covariant.
-          </p>
-          <p>
-            I am especially interested in extracting operational outputs—Euclidean action, temperature/entropy,
-            and phase/holonomy data—that can be compared across semiclassical gravity, QFT in curved spacetime,
-            and controlled toy models.
-          </p>
+  <main id="main" tabindex="-1">
+    <section class="profile" aria-labelledby="name">
+      <div class="wrap profile-inner">
+        <div class="profile-copy">
+          <p class="role">Theoretical physicist</p>
+          <h1 id="name">Raghvendra Singh</h1>
+          <p class="tagline" aria-label="Quantum Gravity, Spacetime Geometry, Cosmology"><span>Quantum Gravity</span><span>Spacetime Geometry</span><span>Cosmology</span></p>
+          <p class="intro">I study how spacetime curvature affects quantum matter and how the geometry of spacetime enters the physics of horizons and the early universe.</p>
+          <div class="profile-links">
+            <a href="https://scholar.google.com/citations?user=PI9CDmoAAAAJ&amp;hl=en">Google Scholar</a>
+            <a href="https://inspirehep.net/literature?size=25&amp;page=1&amp;q=raghvendra%20singh&amp;sort=mostrecent">Papers on INSPIRE</a>
+            <a href="https://orcid.org/0000-0003-0135-8867" aria-label="ORCID profile">ORCID</a>
+          </div>
         </div>
+        <img class="portrait" src="raghvendra-singh-warm-classroom.png" width="1269" height="1240" alt="Raghvendra Singh at a desk in front of a chalkboard">
       </div>
     </section>
 
-    <section id="research" class="py-12 border-t top-border">
-      <h2 class="section-title text-xl font-semibold tracking-tight text-white">Research</h2>
-
-      <div class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="card rounded-xl p-5">
-          <h3 class="font-semibold text-white">Current emphasis</h3>
-          <ul class="mt-3 space-y-2 text-sm text-slate-200 list-disc list-inside">
-            <li>Covariant Euclidean continuation in curved spacetimes</li>
-            <li>Boundary/corner terms and gravitational thermodynamics</li>
-            <li>Curvature-controlled reduced dynamics and decoherence bounds</li>
-          </ul>
-        </div>
-
-        <div class="card rounded-xl p-5">
-          <h3 class="font-semibold text-white">Tools</h3>
-          <ul class="mt-3 space-y-2 text-sm text-slate-200 list-disc list-inside">
-            <li>Hypersurface geometry and observer-covariant constructions</li>
-            <li>Euclidean action methods and complex time contours</li>
-            <li>Effective descriptions tied to curvature invariants</li>
-          </ul>
-        </div>
-
-        <div class="card rounded-xl p-5">
-          <h3 class="font-semibold text-white">Physical outputs</h3>
-          <ul class="mt-3 space-y-2 text-sm text-slate-200 list-disc list-inside">
-            <li>Euclidean action and saddle selection</li>
-            <li>Temperature/entropy from regularity + boundary terms</li>
-            <li>Phases/holonomies and dynamical signatures</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="mt-10">
-        <h3 class="text-lg font-semibold tracking-tight text-white">Research areas</h3>
-
-        <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="card rounded-xl p-5">
-            <h4 class="font-semibold text-white">Euclidean Quantum Gravity</h4>
-            <p class="mt-2 text-sm text-slate-300">
-              Euclidean methods in semiclassical gravity with emphasis on covariant Euclideanization,
-              boundary terms, and thermodynamic interpretations of horizons.
-            </p>
-            <ul class="mt-3 space-y-2 text-sm text-slate-200 list-disc list-inside">
-              <li>Covariant Euclidean continuation & complex saddles</li>
-              <li>GHY/corner terms and action-based thermodynamics</li>
-              <li>Observer-covariant formulations of regularity/temperature</li>
-            </ul>
+    <section class="wrap research section-space" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <figure class="research-map" aria-labelledby="research-title">
+        <section aria-labelledby="quantum-matter">
+          <h3 class="theme" id="quantum-matter">Quantum systems and geometry</h3>
+          <article>
+            <figure class="research-sketch">
+              <img src="clock-superposition.svg" width="360" height="202" alt="Two clock faces mark the peaks of a split wave packet. The bracket Δx measures the distance between the two peaks.">
+              <figcaption>
+                <h4>Finite quantum probes</h4>
+                <span>One quantum clock in a superposition of two locations.</span>
+              </figcaption>
+            </figure>
+            <p>Even in free fall, tidal curvature can <a href="https://arxiv.org/abs/2302.09038">reduce a composite probe’s motional coherence</a>. My current work on tidal mimicry asks when a nonrotating accelerated frame can reproduce the pattern of tidal accelerations across the region a probe occupies. My longer-term goal is to identify measurements that can distinguish classical and quantum descriptions of gravity.</p>
+          </article>
+          <article>
+            <figure class="research-sketch">
+              <img src="momentum-surface.svg" width="360" height="202" alt="Arrows normal to a curved momentum-space surface point in different directions at two marked points.">
+              <figcaption>
+                <h4>Geometry of quantum kinematics</h4>
+                <span>Changing surface normals in momentum space.</span>
+              </figcaption>
+            </figure>
+            <p>In our <a href="https://doi.org/10.1103/PhysRevD.105.L101501"><cite>Physical Review D</cite> Letter</a>, we developed a geometric formulation of the generalized uncertainty principle for a single particle. The extrinsic curvature of a surface in momentum space determines the correction to the usual position–momentum commutator, and different components of position need not commute.</p>
+            <details class="research-detail">
+              <summary>Many particles and the soccer-ball problem</summary>
+              <figure class="composite-sketch">
+                <img src="composite-momenta.svg" width="320" height="137" loading="lazy" alt="A magnified area shows constituent momentum arrows inside a ball. A separate arrow marks the total momentum of the ball.">
+                <figcaption>Constituent momenta <var>p</var><sub>i</sub> and total momentum <var>P</var>.</figcaption>
+              </figure>
+              <p>I plan to investigate whether the same geometry also constrains how the momenta of different particles combine. A small correction when adding two momenta could build up in a body made of many particles. Understanding when ordinary momentum addition remains a good approximation for such a body is the question behind the <a href="https://arxiv.org/abs/1104.2019">soccer-ball problem in relative locality</a>.</p>
+            </details>
+          </article>
+        </section>
+        <section class="continuation" aria-labelledby="euclidean-gravity">
+          <header>
+            <h3 class="theme" id="euclidean-gravity">Euclidean gravity and cosmology</h3>
+            <h4 id="wick-method"><a href="https://doi.org/10.1140/epjc/s10052-023-11340-1">Covariant Wick rotation</a></h4>
+          </header>
+          <div class="wick-branches" role="group" aria-labelledby="wick-method">
+            <article>
+              <figure class="research-sketch">
+                <img src="horizon-cross-section.svg" width="360" height="202" alt="A spatial slice Σ intersects the horizon at the closed surface labelled S.">
+                <figcaption>
+                  <h5>Gravitational charges and horizon entropy</h5>
+                  <span>The horizon cross-section <var>S</var> provides a common surface for comparing the physical and reference geometries.</span>
+                </figcaption>
+              </figure>
+              <p>Our continuation gives a <a href="https://doi.org/10.1140/epjc/s10052-023-11340-1">local expression for horizon entropy</a> that depends on the choice of spatial slices. In ongoing work with Justin Feng, we ask when a gravitational charge measured relative to a reference spacetime remains finite as the metric approaches a change of signature. I want to know whether different continuations give the same horizon entropy when the black hole and its boundary conditions are held fixed.</p>
+            </article>
+            <article>
+              <figure class="research-sketch">
+                <img src="signature-change-inflation.svg" width="360" height="202" alt="A Euclidean cap meets expanding Lorentzian spatial sections at Σ₀. The region marked ä &gt; 0 ends at a labelled time, after which the sections continue to widen.">
+                <figcaption>
+                  <h5>Geometric inflation</h5>
+                  <span>A finite phase of accelerated expansion after signature change.</span>
+                </figcaption>
+              </figure>
+              <p>In our <a href="https://doi.org/10.1103/c77d-l746">model of inflation</a>, a smooth change of metric signature drives a finite period of accelerated expansion without an inflaton field. I plan to study whether the transition leaves an imprint on the spectrum of primordial gravitational waves.</p>
+            </article>
           </div>
-
-          <div class="card rounded-xl p-5">
-            <h4 class="font-semibold text-white">Quantum Gravity Phenomenology</h4>
-            <p class="mt-2 text-sm text-slate-300">
-              Operational and effective probes of quantum-gravitational effects, tied to curvature data
-              and controlled reduced dynamics.
-            </p>
-            <ul class="mt-3 space-y-2 text-sm text-slate-200 list-disc list-inside">
-              <li>Curvature-induced decoherence / universal bounds</li>
-              <li>Effective dynamics from semiclassical consistency</li>
-              <li>Relativistic/covariant uncertainty structures (GUP-like)</li>
-            </ul>
-          </div>
-
-          <div class="card rounded-xl p-5">
-            <h4 class="font-semibold text-white">Theoretical Cosmology</h4>
-            <p class="mt-2 text-sm text-slate-300">
-              Semiclassical and Euclidean approaches to early-universe questions, including initial conditions
-              and Euclidean–Lorentzian matching.
-            </p>
-            <ul class="mt-3 space-y-2 text-sm text-slate-200 list-disc list-inside">
-              <li>Euclidean caps / contour proposals for cosmological states</li>
-              <li>Geometric mechanisms in early-universe dynamics</li>
-              <li>Links between action principles and cosmological observables</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-10 card rounded-xl p-5">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
-          <div>
-            <h3 class="text-lg font-semibold tracking-tight text-white">Research program overview</h3>
-            <p class="mt-1 text-sm text-slate-300">
-              Schematic overview connecting spacetimes/settings → covariant Euclidean methods → physical outputs.
-            </p>
-          </div>
-        </div>
-
-        <img
-          src="research-program-overview.png"
-          alt="Research Program Overview"
-          class="mt-4 w-full rounded-lg border border-white/10"
-          loading="lazy"
-        />
-        <p class="mt-3 text-xs text-slate-400">
-          Figure: Overview of my research program, emphasizing covariant Euclidean continuation, hypersurface geometry,
-          and boundary terms, with outputs including Euclidean action, temperature/entropy, and phase/holonomy data.
-        </p>
-      </div>
+        </section>
+      </figure>
     </section>
 
-    <section id="papers" class="py-12 border-t top-border">
-      <h2 class="section-title text-xl font-semibold tracking-tight text-white">Selected papers</h2>
-
-      <div class="mt-5 space-y-4">
-        <div class="card rounded-xl p-5">
-          <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
-            <p class="font-semibold text-white">Covariant Wick Rotation</p>
-            <div class="flex gap-4 text-sm">
-              <a href="https://link.springer.com/article/10.1140/epjc/s10052-023-11340-1" target="_blank" rel="noreferrer" class="link underline">Journal</a>
+    <section class="papers section-space" id="papers" aria-labelledby="papers-title">
+      <div class="wrap section-grid">
+        <div class="section-aside">
+          <h2 id="papers-title">Selected papers</h2>
+          <a href="https://scholar.google.com/citations?user=PI9CDmoAAAAJ&amp;hl=en">Full publication list</a>
+        </div>
+        <ol class="paper-list" role="list">
+          <li>
+            <span class="year">2026</span>
+            <div><h3><a href="https://doi.org/10.1103/c77d-l746">Inflation from covariant signature change: A geometric mechanism</a></h3>
+              <p>R. Singh and S. Bondarenko</p><p class="venue"><cite>Physical Review D</cite> 114, 024076</p>
             </div>
-          </div>
-          <p class="mt-2 text-sm text-slate-300">
-            Covariant formulation of Euclidean continuation in curved spacetimes and implications for semiclassical action methods.
-          </p>
-        </div>
-
-        <div class="card rounded-xl p-5">
-          <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
-            <p class="font-semibold text-white">Covariant GUP</p>
-            <div class="flex gap-4 text-sm">
-              <a href="https://doi.org/10.1103/PhysRevD.105.L101501" target="_blank" rel="noreferrer" class="link underline">Journal</a>
+          </li>
+          <li>
+            <span class="year">2023</span>
+            <div><h3><a href="https://doi.org/10.1140/epjc/s10052-023-11340-1">Covariant Wick rotation: action, entropy, and holonomies</a></h3>
+              <p>R. Singh and D. Kothawala</p><p class="venue"><cite>European Physical Journal C</cite> 83, 194</p>
             </div>
-          </div>
-          <p class="mt-2 text-sm text-slate-300">
-            Covariant/relativistic structure of generalized uncertainty principles and connections to momentum-space geometry.
-          </p>
-        </div>
-
-        <div class="card rounded-xl p-5">
-          <div class="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
-            <p class="font-semibold text-white">Gravity-induced Decoherence</p>
-            <div class="flex gap-4 text-sm">
-              <a href="https://arxiv.org/abs/2302.09038" target="_blank" rel="noreferrer" class="link underline">arXiv</a>
+          </li>
+          <li>
+            <span class="year">2023</span>
+            <div><h3><a href="https://arxiv.org/abs/2302.09038">Decoherence due to Spacetime Curvature</a></h3>
+              <p>R. Singh, K. Khanna and D. Kothawala</p><p class="venue">Preprint · arXiv:2302.09038</p>
             </div>
-          </div>
-          <p class="mt-2 text-sm text-slate-300">
-            Decoherence due to spacetime curvature hence explicitly shows how gravity decoheres even in inertial frame of reference.
-          </p>
-        </div>
-
-        <div class="pt-2 text-sm text-slate-300">
-          Full list:
-          <a href="https://scholar.google.com/citations?user=PI9CDmoAAAAJ&hl=en" target="_blank" rel="noreferrer" class="link underline">Google Scholar</a>.
-        </div>
+          </li>
+          <li>
+            <span class="year">2022</span>
+            <div><h3><a href="https://doi.org/10.1103/PhysRevD.105.L101501">Covariant formulation of the generalized uncertainty principle</a></h3>
+              <p>R. Singh and D. Kothawala</p><p class="venue"><cite>Physical Review D</cite> 105, L101501 · Letter</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="academics" class="py-12 border-t top-border">
-      <h2 class="section-title text-xl font-semibold tracking-tight text-white">Academic background</h2>
-
-      <div class="mt-5 space-y-4">
-        <div class="card rounded-xl p-5">
-          <div class="flex flex-col md:flex-row md:justify-between md:items-baseline gap-2">
-            <p class="font-semibold text-white">PhD in Theoretical Physics — IMSc, Chennai</p>
-            <p class="text-sm text-slate-400">Supervisor: Sujay K. Ashok; Co-supervisor: Dawood Kothawala (IIT Madras)</p>
-          </div>
-          <p class="mt-2 text-sm text-slate-300 italic">
-            Thesis: “The Role of Spacetime Curvature in Quantum Phenomena at Various Length Scales”
-          </p>
-        </div>
-
-        <div class="card rounded-xl p-5">
-          <div class="flex flex-col md:flex-row md:justify-between md:items-baseline gap-2">
-            <p class="font-semibold text-white">MSc in Physics — IMSc, Chennai</p>
-            <p class="text-sm text-slate-400">Thesis advisor: Alok Laddha (CMI)</p>
-          </div>
-          <p class="mt-2 text-sm text-slate-300 italic">
-            Thesis: “Hamiltonian Formulation of Gravity”
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="talks" class="py-12 border-t top-border">
-      <h2 class="section-title text-xl font-semibold tracking-tight text-white">Talks & conferences</h2>
-
-      <div class="mt-5 space-y-4">
-        <div class="card rounded-xl p-5">
-          <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
-            <div>
-              <p class="font-semibold text-white">PIRT 2025</p>
-              <p class="text-sm text-slate-300 italic mt-1">
-                “Exploring Entropy in de Sitter Space Using the Covariant Euclidean Approach”
-              </p>
-              <div class="mt-2 text-sm">
-                <a href="https://pirt.bmstu.ru/en/" target="_blank" rel="noreferrer" class="link underline">Conference page</a>
-                <span class="mx-2 text-slate-500">•</span>
-                <span class="text-slate-300">Best Talk Award</span>
-                <span class="mx-2 text-slate-500">•</span>
-                <a href="Singh.pdf" class="link underline">Certificate</a>
-              </div>
-            </div>
-            <p class="text-sm text-slate-400">July 7–10, 2025</p>
-          </div>
-        </div>
-
-        <div class="card rounded-xl p-5">
-          <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2">
-            <div>
-              <p class="font-semibold text-white">Spontaneous Workshop XVII</p>
-              <p class="text-sm text-slate-300 italic mt-1">
-                “Euclidean–Lorentzian Nexus: Geometry, Entropy, and Inflation”
-              </p>
-              <div class="mt-2 text-sm">
-                <a href="https://www.cpt.univ-mrs.fr/~cosmo/SW_2025/index.php" target="_blank" rel="noreferrer" class="link underline">Workshop page</a>
-              </div>
-            </div>
-            <p class="text-sm text-slate-400">March 23–29, 2025</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="py-12 border-t top-border">
-      <h2 class="section-title text-xl font-semibold tracking-tight text-white">Contact</h2>
-      <div class="mt-4 text-sm text-slate-200 space-y-2">
-        <p>
-          Email:
-          <a href="mailto:raghvendra.imsc@gmail.com" class="link underline">raghvendra.imsc@gmail.com</a>
-          <span class="mx-2 text-slate-500">/</span>
-          <a href="mailto:raghvendra@ariel.ac.il" class="link underline">raghvendra@ariel.ac.il</a>
-        </p>
-      </div>
-    </section>
-
-    <footer class="py-10 text-xs text-slate-500">
-      © <span id="year"></span> Raghvendra Singh
-    </footer>
+    <div class="wrap secondary section-space">
+      <section id="talks" aria-labelledby="talks-title">
+        <h2 id="talks-title">Selected talks</h2>
+        <article>
+          <p class="talk-date">February 2026 · QERNEL General Meeting, Tel Aviv University</p>
+          <h3>Gravity-Induced Decoherence: Concepts and Applications</h3>
+        </article>
+        <article>
+          <p class="talk-date">July 2025 · PIRT 2025</p>
+          <h3>Exploring Entropy in de Sitter Space Using the Covariant Euclidean Approach</h3>
+          <div class="small-links"><a href="https://pirt.bmstu.ru/en/">Conference</a><a href="Singh.pdf">Best Talk Award (PDF)</a></div>
+        </article>
+        <article>
+          <p class="talk-date">March 2025 · Spontaneous Workshop XVII</p>
+          <h3>Euclidean–Lorentzian Nexus: Geometry, Entropy, and Inflation</h3>
+          <a href="https://www.cpt.univ-mrs.fr/~cosmo/SW_2025/index.php">Workshop</a>
+        </article>
+      </section>
+      <section id="background" aria-labelledby="background-title">
+        <h2 id="background-title">Academic background</h2>
+        <article>
+          <h3>PhD in theoretical high energy physics</h3>
+          <p>I did my doctoral research at the Institute of Mathematical Sciences (IMSc), Chennai, with Sujay K. Ashok and Dawood Kothawala. <a href="https://www.imsc.res.in/xmlui/handle/123456789/871">My thesis</a> examined how spacetime curvature affects quantum phenomena at different length scales.</p>
+        </article>
+        <article>
+          <h3>MSc in theoretical physics</h3>
+          <p>At IMSc, I studied the Hamiltonian formulation of gravity for my master’s thesis under the supervision of Alok Laddha.</p>
+        </article>
+        <article aria-labelledby="teaching-and-peer-review">
+          <h3 id="teaching-and-peer-review">Teaching and peer review</h3>
+          <p><strong>Teaching.</strong> I gave two introductory lectures on conformal field theory at Ariel University (<a href="Raghvendra-Singh-CFT-Lecture-Notes.pdf">selected handwritten lecture notes, PDF</a>). I also served as a teaching assistant for classical field theory at IIT Madras.</p>
+          <p><strong>Peer review.</strong> I have refereed manuscripts for <cite>Classical and Quantum Gravity</cite> and <cite>APS Open Science</cite>.</p>
+        </article>
+      </section>
+    </div>
   </main>
-
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const gridCanvas = document.getElementById("gridCanvas");
-    const gridCtx = gridCanvas.getContext("2d");
-
-    const particleCanvas = document.getElementById("particleCanvas");
-    const particleCtx = particleCanvas.getContext("2d");
-
-    const lensCanvas = document.getElementById("lensCanvas");
-    const lensCtx = lensCanvas.getContext("2d");
-
-    let w = window.innerWidth;
-    let h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    function setupCanvas(canvas, ctx) {
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      canvas.style.width = w + "px";
-      canvas.style.height = h + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function resizeAll() {
-      w = window.innerWidth;
-      h = window.innerHeight;
-      setupCanvas(gridCanvas, gridCtx);
-      setupCanvas(particleCanvas, particleCtx);
-      setupCanvas(lensCanvas, lensCtx);
-      initParticles();
-    }
-
-    const mouse = {
-      x: window.innerWidth * 0.7,
-      y: window.innerHeight * 0.24,
-      tx: window.innerWidth * 0.7,
-      ty: window.innerHeight * 0.24
-    };
-
-    window.addEventListener("mousemove", (e) => {
-      mouse.tx = e.clientX;
-      mouse.ty = e.clientY;
-    });
-
-    window.addEventListener("mouseleave", () => {
-      mouse.tx = window.innerWidth * 0.7;
-      mouse.ty = window.innerHeight * 0.24;
-    });
-
-    window.addEventListener("resize", resizeAll);
-
-    let particles = [];
-    function initParticles() {
-      const count = Math.min(150, Math.floor((w * h) / 12000));
-      particles = [];
-      for (let i = 0; i < count; i++) {
-        particles.push(makeParticle(true));
-      }
-    }
-
-    function rand(min, max) {
-      return Math.random() * (max - min) + min;
-    }
-
-    function makeParticle(initial = false) {
-      let x, y;
-      if (initial) {
-        x = Math.random() * w;
-        y = Math.random() * h;
-      } else {
-        const edge = Math.floor(Math.random() * 4);
-        if (edge === 0) { x = Math.random() * w; y = -20; }
-        if (edge === 1) { x = w + 20; y = Math.random() * h; }
-        if (edge === 2) { x = Math.random() * w; y = h + 20; }
-        if (edge === 3) { x = -20; y = Math.random() * h; }
-      }
-      return {
-        x,
-        y,
-        vx: rand(-0.12, 0.12),
-        vy: rand(-0.12, 0.12),
-        size: rand(0.8, 2.0),
-        alpha: rand(0.25, 0.8),
-        hue: rand(190, 255)
-      };
-    }
-
-    function respawnParticle(p) {
-      const np = makeParticle(false);
-      Object.assign(p, np);
-    }
-
-    function drawGrid() {
-      gridCtx.clearRect(0, 0, w, h);
-
-      const spacing = 34;
-      const radius = 190;
-      const strength = 28;
-
-      gridCtx.lineWidth = 1;
-
-      for (let y = -spacing; y <= h + spacing; y += spacing) {
-        gridCtx.beginPath();
-        for (let x = -spacing; x <= w + spacing; x += 8) {
-          const dx = x - mouse.x;
-          const dy = y - mouse.y;
-          const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
-          const influence = Math.max(0, 1 - dist / radius);
-
-          const offsetY = influence > 0 ? (dy / dist) * strength * influence * influence : 0;
-          const offsetX = influence > 0 ? (dx / dist) * strength * 0.22 * influence * influence : 0;
-
-          const px = x + offsetX;
-          const py = y + offsetY;
-
-          if (x === -spacing) gridCtx.moveTo(px, py);
-          else gridCtx.lineTo(px, py);
-        }
-        gridCtx.strokeStyle = "rgba(125,211,252,0.09)";
-        gridCtx.stroke();
-      }
-
-      for (let x = -spacing; x <= w + spacing; x += spacing) {
-        gridCtx.beginPath();
-        for (let y = -spacing; y <= h + spacing; y += 8) {
-          const dx = x - mouse.x;
-          const dy = y - mouse.y;
-          const dist = Math.sqrt(dx * dx + dy * dy) + 0.001;
-          const influence = Math.max(0, 1 - dist / radius);
-
-          const offsetX = influence > 0 ? (dx / dist) * strength * influence * influence : 0;
-          const offsetY = influence > 0 ? (dy / dist) * strength * 0.22 * influence * influence : 0;
-
-          const px = x + offsetX;
-          const py = y + offsetY;
-
-          if (y === -spacing) gridCtx.moveTo(px, py);
-          else gridCtx.lineTo(px, py);
-        }
-        gridCtx.strokeStyle = "rgba(167,139,250,0.06)";
-        gridCtx.stroke();
-      }
-    }
-
-    function drawParticles() {
-      particleCtx.clearRect(0, 0, w, h);
-
-      const gravityRadius = 220;
-
-      for (const p of particles) {
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const distSq = dx * dx + dy * dy;
-        const dist = Math.sqrt(distSq) + 0.0001;
-        const influence = Math.max(0, 1 - dist / gravityRadius);
-
-        if (dist < gravityRadius) {
-          const radial = 0.014 * influence;
-          const tangential = 0.010 * influence;
-
-          p.vx += (dx / dist) * radial;
-          p.vy += (dy / dist) * radial;
-
-          p.vx += (-dy / dist) * tangential;
-          p.vy += (dx / dist) * tangential;
-        }
-
-        p.vx *= 0.989;
-        p.vy *= 0.989;
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if (dist < 16 || p.x < -40 || p.x > w + 40 || p.y < -40 || p.y > h + 40) {
-          respawnParticle(p);
-        }
-
-        particleCtx.beginPath();
-        particleCtx.fillStyle = `hsla(${p.hue}, 90%, 78%, ${p.alpha})`;
-        particleCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        particleCtx.fill();
-
-        if (influence > 0.3) {
-          particleCtx.beginPath();
-          particleCtx.strokeStyle = `hsla(${p.hue}, 90%, 75%, ${0.08 * influence})`;
-          particleCtx.lineWidth = 1;
-          particleCtx.moveTo(p.x, p.y);
-          particleCtx.lineTo(p.x - p.vx * 10, p.y - p.vy * 10);
-          particleCtx.stroke();
-        }
-      }
-    }
-
-    function drawLens() {
-      lensCtx.clearRect(0, 0, w, h);
-
-      const gx = mouse.x;
-      const gy = mouse.y;
-
-      const halo = lensCtx.createRadialGradient(gx, gy, 0, gx, gy, 250);
-      halo.addColorStop(0, "rgba(255,255,255,0.12)");
-      halo.addColorStop(0.05, "rgba(255,255,255,0.08)");
-      halo.addColorStop(0.10, "rgba(125,211,252,0.12)");
-      halo.addColorStop(0.22, "rgba(96,165,250,0.08)");
-      halo.addColorStop(0.36, "rgba(167,139,250,0.06)");
-      halo.addColorStop(0.52, "rgba(0,0,0,0.20)");
-      halo.addColorStop(1, "rgba(0,0,0,0)");
-
-      lensCtx.beginPath();
-      lensCtx.fillStyle = halo;
-      lensCtx.arc(gx, gy, 250, 0, Math.PI * 2);
-      lensCtx.fill();
-
-      lensCtx.beginPath();
-      lensCtx.fillStyle = "rgba(0,0,0,0.82)";
-      lensCtx.arc(gx, gy, 14, 0, Math.PI * 2);
-      lensCtx.fill();
-
-      lensCtx.beginPath();
-      lensCtx.strokeStyle = "rgba(255,255,255,0.07)";
-      lensCtx.lineWidth = 7;
-      lensCtx.ellipse(gx, gy, 42, 12, -0.35, 0, Math.PI * 2);
-      lensCtx.stroke();
-
-      lensCtx.beginPath();
-      lensCtx.strokeStyle = "rgba(125,211,252,0.25)";
-      lensCtx.lineWidth = 1.2;
-      lensCtx.arc(gx, gy, 34, 0, Math.PI * 2);
-      lensCtx.stroke();
-
-      lensCtx.beginPath();
-      lensCtx.strokeStyle = "rgba(167,139,250,0.18)";
-      lensCtx.lineWidth = 1;
-      lensCtx.arc(gx, gy, 68, 0, Math.PI * 2);
-      lensCtx.stroke();
-
-      lensCtx.beginPath();
-      lensCtx.strokeStyle = "rgba(96,165,250,0.12)";
-      lensCtx.lineWidth = 1;
-      lensCtx.arc(gx, gy, 110, 0, Math.PI * 2);
-      lensCtx.stroke();
-    }
-
-    function animate() {
-      mouse.x += (mouse.tx - mouse.x) * 0.08;
-      mouse.y += (mouse.ty - mouse.y) * 0.08;
-
-      drawGrid();
-      drawParticles();
-      drawLens();
-
-      requestAnimationFrame(animate);
-    }
-
-    resizeAll();
-    animate();
-  </script>
+  <footer id="contact">
+    <div class="wrap contact-inner">
+      <h2>Contact</h2>
+      <div class="contact-links">
+        <a href="mailto:raghvendra.imsc@gmail.com">raghvendra.imsc@gmail.com</a>
+        <a class="back-to-top" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

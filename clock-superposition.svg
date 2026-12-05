@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 202">
+  <title>One clock in two spatial branches</title>
+  <desc>Two clock faces above the peaks of a split wave packet represent branches of the same quantum clock. Delta x marks the separation between their centres.</desc>
+  <defs>
+    <linearGradient id="wave" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#87b9aa"/><stop offset="1" stop-color="#e4efe8"/>
+    </linearGradient>
+    <g id="dial" fill="#fdfdfb" stroke="#1e685c">
+      <circle r="23" stroke-width="2.6"/>
+      <path d="M0-19v3 M19 0h-3 M0 19v-3 M-19 0h3" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="#608c81" stroke-width="1.1" stroke-dasharray="3 4">
+      <path d="M111 62 V88 M249 62 V88"/>
+    </g>
+    <g stroke="#6a9c8c" stroke-width="1">
+      <path d="M50 136 C77 134 82 123 95 98 Q111 65 128 98 C143 125 148 132 177 133 C205 133 218 124 231 98 Q249 65 267 98 C281 126 294 134 321 135 L295 154 L28 154 Z" fill="url(#wave)"/>
+      <path d="M44 142 C69 140 79 129 93 108 Q111 77 129 108 C145 133 151 138 175 139 C201 139 214 131 230 108 Q249 77 268 108 C281 133 293 139 316 140" fill="#aed0c2"/>
+      <path d="M38 147 C66 146 76 136 92 118 Q111 92 130 118 C147 140 154 144 174 144 C200 144 214 137 230 118 Q249 92 269 118 C283 136 292 143 311 144" fill="#94beae"/>
+      <path d="M33 152 C62 151 76 141 93 129 Q111 111 131 129 C146 144 157 149 172 149 C199 149 215 141 230 129 Q249 111 269 128 C282 141 292 147 305 148" fill="#7eae9e"/>
+    </g>
+    <path d="M28 155 C59 155 77 148 95 139 Q111 130 129 139 C149 151 161 154 176 154 C202 154 217 148 232 140 Q249 130 267 138 C281 147 289 150 298 151 L28 155Z" fill="#e4eee7" stroke="#24695d" stroke-width="1.8"/>
+    <g stroke="#1b6155" stroke-width="2.7">
+      <use href="#dial" transform="translate(111 39)"/>
+      <path d="M111 25V39 L105 35"/><circle cx="111" cy="39" r="1.8" fill="#1b6155"/>
+      <use href="#dial" transform="translate(249 39)"/>
+      <path d="M249 28V39 L262 35"/><circle cx="249" cy="39" r="1.8" fill="#1b6155"/>
+    </g>
+    <path d="M111 167v8 M111 171H163 M198 171H249 M249 167v8" stroke="#587a71" stroke-width="1.5"/>
+  </g>
+  <text x="180" y="177" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-style="italic" fill="#37594f">Δx</text>
+</svg>

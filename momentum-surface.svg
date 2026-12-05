@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 202">
+  <title>Changing normals on a surface in momentum space</title>
+  <desc>Arrows perpendicular to a curved mesh at two marked points tilt in different directions.</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ecf5ed"/><stop offset=".6" stop-color="#bad7c7"/><stop offset="1" stop-color="#8bbba8"/>
+    </linearGradient>
+    <path id="parallel" d="M38 125 Q160 53 282 161"/>
+  </defs>
+  <g transform="translate(0 7)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M38 125 Q160 53 282 161 L326 127 Q204 19 82 91Z" fill="url(#surface)" stroke="#438576" stroke-width="1.8"/>
+    <g stroke="#75a595" stroke-width="1.2">
+      <use href="#parallel" transform="translate(8.8 -6.8)"/><use href="#parallel" transform="translate(17.6 -13.6)"/>
+      <use href="#parallel" transform="translate(26.4 -20.4)"/><use href="#parallel" transform="translate(35.2 -27.2)"/>
+      <path d="M68.5 109.8l44-34 M99 100.25l44-34 M129.5 96.3l44-34 M160 98l44-34 M190.5 105.3l44-34 M221 118.25l44-34 M251.5 136.8l44-34"/>
+    </g>
+    <use href="#parallel" stroke="#1d695b" stroke-width="2.3"/>
+    <g stroke="#175b50" fill="#175b50">
+      <path d="M108.8 86.4L94.2 36 M235.7 97.6L257 50" stroke-width="3.5"/>
+      <path d="M90.8 24.5l.2 16.5 8.8-2.7z M261.7 39.3l-10.5 12.5 8.4 3.8z" stroke="none"/>
+      <circle cx="108.8" cy="86.4" r="4.4" stroke="#fdfdfb" stroke-width="1.2"/>
+      <circle cx="235.7" cy="97.6" r="4.4" stroke="#fdfdfb" stroke-width="1.2"/>
+    </g>
+  </g>
+</svg>

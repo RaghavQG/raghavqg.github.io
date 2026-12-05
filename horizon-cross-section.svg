@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 202">
+  <title>A spatial cross-section of a horizon</title>
+  <desc>A spatial slice, Sigma, cuts through the horizon. The resulting closed surface, S, is marked with a solid front edge and a dashed rear edge.</desc>
+  <defs>
+    <linearGradient id="horizon" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fcf0df"/><stop offset="1" stop-color="#dbad88"/>
+    </linearGradient>
+    <clipPath id="slice"><path d="M36 120L236 140 301 89 101 69Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M172 176L76 45 A96 22 0 0 1 268 45Z" fill="url(#horizon)" fill-opacity=".85"/>
+    <path d="M76 45L172 176 268 45" stroke="#b67955" stroke-width="1.8"/>
+    <path d="M172 176L112 61 M172 176V67 M172 176L232 61" stroke="#d6a987" stroke-width="1"/>
+    <path d="M76 45a96 22 0 0 1 192 0" stroke="#bd855e" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <path d="M76 45a96 22 0 0 0 192 0" stroke="#b67955" stroke-width="1.5"/>
+    <path d="M36 120L236 140 301 89 101 69Z" stroke="#68897e" stroke-width="1.6" fill="#c3d9cb" fill-opacity=".52"/>
+    <g clip-path="url(#slice)" stroke="#8ca69a" stroke-width="1">
+      <path d="M72 127l69-55 M112 131l69-55 M152 135l69-55 M192 139l69-55 M50 107l207 21 M68 94l207 21 M85 81l207 21"/>
+    </g>
+    <path d="M120 105a52 12 0 0 1 104 0" stroke="#9d4d29" stroke-width="2.2" stroke-dasharray="4 4"/>
+    <path d="M120 105a52 12 0 0 0 104 0" stroke="#843d23" stroke-width="3.8"/>
+    <path d="M288 43h-10l-26 22 M247 148h-12l-26-35" stroke="#8c4a2c" stroke-width="1.2"/>
+    <path d="M37 93h10l8 10" stroke="#52766b" stroke-width="1.2"/>
+  </g>
+  <text x="279" y="36" font-family="Arial,sans-serif" font-size="15" fill="#844124">Horizon</text>
+  <g font-family="Georgia,serif" font-style="italic" font-size="22">
+    <text x="19" y="98" fill="#45695e">Σ</text><text x="251" y="155" fill="#844124">S</text>
+  </g>
+</svg>
